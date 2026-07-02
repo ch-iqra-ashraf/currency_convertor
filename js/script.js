@@ -8,28 +8,31 @@ const msg = document.querySelector(".msg");
 
 for (let select of dropdowns) {
     for (let currCode in countryList) {
-        let newOption =  document.createElement("option");
+        let newOption = document.createElement("option");
         newOption.textContent = currCode;
         newOption.value = currCode;
-        
-        if(select.name === "from" && currCode === "USD"){
+
+        if (select.name === "from" && currCode === "USD") {
             newOption.selected = "selected";
-        } else if (select.name === "to" && currCode === "PKR"){
+        } else if (select.name === "to" && currCode === "PKR") {
             newOption.selected = "selected";
         }
         select.append(newOption);
     }
-select.addEventListener("change", (evt) => {
-    updateFlag(evt.target);
-})
+    select.addEventListener("change", (evt) => {
+        updateFlag(evt.target);
+    })
 }
 
 const updateFlag = (element) => {
-let currCode = element.value;
-let countryCode = countryList[currCode];
-let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
-let img = element.parentElement.querySelector("img");
-img.src = newSrc;
+    console.log(element);
+    
+    let currCode = element.value;
+    console.log(currCode);
+    let countryCode = countryList[currCode];
+    let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+    let img = element.parentElement.querySelector("img");
+    img.src = newSrc;
 };
 
 btn.addEventListener("click", async (evt) => {
@@ -40,13 +43,19 @@ btn.addEventListener("click", async (evt) => {
         amtVal = 1;
         amount.value = "1";
     }
-    
-// console.log(fromCurr.value, toCurr.value);
-    const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}.json`;
-let response = await fetch(URL);
-let data = await response.json();
 
-let rate = data[fromCurr.value.toLowerCase()][toCurr.value.toLowerCase()];
-let finalAmount = amtVal * rate;
-msg.innerText = `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`;
+    // console.log(fromCurr.value, toCurr.value);
+    const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}.json`;
+    console.log(URL);
+    
+    let response = await fetch(URL);
+    console.log(response);  
+    
+    let data = await response.json();
+    console.log(data);
+    
+
+    let rate = data[fromCurr.value.toLowerCase()][toCurr.value.toLowerCase()];
+    let finalAmount = amtVal * rate;
+    msg.innerText = `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`;
 }); 
