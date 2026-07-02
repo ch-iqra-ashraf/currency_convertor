@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Currency Convertor</title>
+</head>
+
+<body class="m-0 p-0 flex justify-center items-center min-h-screen bg-sky-100 px-4 py-8">
+
+    <div class="container bg-white p-6 sm:p-8 rounded-2xl w-full max-w-sm sm:max-w-md shadow-lg">
+        <h2 class="text-lg sm:text-xl font-semibold text-sky-900">Currency Convertor</h2>
+
+        <form class="mt-6 sm:mt-8 mb-4">
+            <div class="amount">
+                <p class="text-sm text-sky-800 mb-1">Enter Amount</p>
+                <input type="text" value="100"
+                    class="w-full border border-sky-200 outline-none rounded-xl text-base h-12 pl-2 focus:border-sky-400 focus:ring-2 focus:ring-sky-200">
+            </div>
+
+            <div class="dropdown flex justify-between items-center mt-6 sm:mt-8 gap-2">
+                <div class="from min-w-0">
+                    <p class="text-sm text-sky-800 mb-1">From</p>
+                    <div
+                        class="select-container flex justify-center items-center w-full sm:w-24 rounded-lg border border-sky-200 px-1 py-1">
+                        <img src="https://flagsapi.com/US/flat/64.png" class="max-w-6 sm:max-w-8 shrink-0">
+                        <select name="from"
+                            class="border-none outline-none rounded-xl text-sm sm:text-base w-full bg-transparent">
+                        </select>
+                    </div>
+                </div>
+
+                <i class="fa-solid fa-arrow-right-arrow-left text-sky-500 text-lg sm:text-2xl mt-4 shrink-0"></i>
+
+                <div class="to min-w-0">
+                    <p class="text-sm text-sky-800 mb-1 invisible">To</p>
+                    <div
+                        class="select-container flex justify-center items-center w-full sm:w-24 rounded-lg border border-sky-200 px-1 py-1">
+                        <img src="https://flagsapi.com/PK/flat/64.png" class="max-w-6 sm:max-w-8 shrink-0">
+                        <select name="to"
+                            class="border-none outline-none rounded-xl text-sm sm:text-base w-full bg-transparent">
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="msg my-6 sm:my-8 text-sky-700 text-sm text-center sm:text-left">1 USD = 278.25 PKR</div>
+
+            <button type="submit"
+                class="w-full h-12 border-none outline-none rounded-xl bg-sky-500 hover:bg-sky-600 active:bg-sky-700 transition-colors text-white text-base sm:text-lg cursor-pointer">
+                Get Exchange Rate
+            </button>
+        </form>
+    </div>
+
+    <script src="js/codes.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
